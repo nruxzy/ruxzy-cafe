@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruxzy Cafe — Ambil di Tempat &amp; Scan QR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jaini&family=Jersey+25&family=Playfair:wght@300;400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/effects-masks.css" />
+  <link rel="stylesheet" href="css/doc/checkout.css" />
+</head>
+<body>
+  <div class="app-shell is-subpage">
+    <div class="bg-cafe-shades" aria-hidden="true">
+      <div class="bg-shade-topleft"></div>
+      <div class="bg-drip-topright"></div>
+      <div class="bg-shade-bottom"></div>
+    </div>
+
+    <header class="navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda Ruxzy Cafe">
+        <svg class="brand-swoosh" viewBox="0 0 180 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M174 126C115 130 108 131 108 131L48 85L114 6C117 2 113 1 108 4C48 36 6 70 6 116C6 168 58 199 175 198" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-main">Ruxzy</span>
+          <span class="brand-sub">Cafe</span>
+        </div>
+      </a>
+
+      <nav class="nav-center" aria-label="Menu Utama">
+        <a href="index.html" class="nav-link">Rekomendasi</a>
+        <a href="menu.html" class="nav-link">Semua Menu</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-pill-mini" aria-label="Buka Keranjang">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="20" r="1.5" fill="currentColor" />
+            <circle cx="18" cy="20" r="1.5" fill="currentColor" />
+            <path d="M2 3h3l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 .97-.76L21 6H6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="view-checkout">
+      <div class="page-container">
+        <div class="page-top-bar">
+          <div class="page-heading-group">
+            <h1 class="page-title">Ambil di Tempat</h1>
+            <span class="page-tag">Bayar Scan QR</span>
+          </div>
+          <a href="cart.html" class="back-showcase-btn">← kembali ke Keranjang</a>
+        </div>
+
+        <div class="stepper-bar" id="stepper-bar">
+          <div class="stepper-item active" id="step-pill-1">
+            <span class="stepper-num">1</span>
+            <span>Data Pengambilan</span>
+          </div>
+          <div class="stepper-line"></div>
+          <div class="stepper-item" id="step-pill-2">
+            <span class="stepper-num">2</span>
+            <span>Scan QR (QRIS)</span>
+          </div>
+        </div>
+
+        <div class="checkout-grid" id="checkout-grid">
+          <!-- KIRI: RINGKASAN PESANAN -->
+          <aside class="checkout-summary-card">
+            <h2 class="summary-title">Ringkasan Pesanan</h2>
+            <div class="checkout-mini-items" id="checkout-items-list"></div>
+            <div class="summary-divider"></div>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal (<span id="checkout-qty">0</span> item)</span>
+                <span class="summary-val" id="checkout-subtotal">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Layanan</span>
+                <span class="summary-val" id="summary-serve-mode">Ambil di Kasir (Bawa Pulang)</span>
+              </div>
+              <div class="summary-row">
+                <span>Atas Nama</span>
+                <span class="summary-val" id="summary-customer-preview">Belum diisi</span>
+              </div>
+              <div class="summary-row">
+                <span>Pembayaran</span>
+                <span class="summary-val">Scan QR (QRIS)</span>
+              </div>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total-row">
+              <span>Total Bayar</span>
+              <span class="summary-total-price" id="checkout-total">Rp 0</span>
+            </div>
+          </aside>
+
+          <!-- KANAN: LANGKAH 1 DATA PENGAMBILAN & LANGKAH 2 SCAN QR -->
+          <div class="checkout-forms">
+            <!-- STEP 1: DATA PENGAMBILAN DI TEMPAT -->
+            <section class="checkout-card" id="step-pickup-card" aria-labelledby="heading-pickup">
+              <div class="card-step-header">
+                <span class="step-badge">01</span>
+                <div>
+                  <h2 class="card-step-title" id="heading-pickup">Data Pengambilan di Cafe</h2>
+                  <p class="card-step-sub">isi nama pemesan untuk dipanggil barista saat pesanan siap diambil di konter.</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pickup-name">Nama Pemesan *</label>
+                <input type="text" id="pickup-name" placeholder="Nama kamu (untuk dipanggil barista)" autocomplete="name" />
+              </div>
+
+              <div class="form-group">
+                <label for="pickup-phone">Nomor WhatsApp (Opsional)</label>
+                <input type="tel" id="pickup-phone" placeholder="0812 3456 7890 (untuk notifikasi siap ambil)" autocomplete="tel" />
+              </div>
+
+              <div class="form-group">
+                <label>Cara Menikmati di Ruxzy Cafe</label>
+                <div class="courier-pill-row" id="serve-mode-list">
+                  <button type="button" class="courier-pill active" data-mode="Ambil di Kasir (Bawa Pulang)">Bawa Pulang (Takeaway)</button>
+                  <button type="button" class="courier-pill" data-mode="Minum di Tempat (Dine-In)">Minum di Tempat (Dine-In)</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Estimasi Waktu Ambil</label>
+                <div class="courier-pill-row" id="pickup-time-list">
+                  <button type="button" class="courier-pill active" data-time="Ambil Sekarang (5–10 menit)">Sekarang (5–10 mnt)</button>
+                  <button type="button" class="courier-pill" data-time="Ambil 15 Menit Lagi">15 Menit Lagi</button>
+                  <button type="button" class="courier-pill" data-time="Ambil 30 Menit Lagi">30 Menit Lagi</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pickup-note">Catatan untuk Barista (Opsional)</label>
+                <textarea id="pickup-note" rows="2" placeholder="Contoh: Es sedikit, pisah sedotan, panaskan croissant..."></textarea>
+              </div>
+
+              <div class="step-footer-actions">
+                <button type="button" class="checkout-cta-btn" id="to-qr-btn">
+                  <span>tampilkan kode QR pembayaran</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <!-- STEP 2: SCAN QR PEMBAYARAN (QRIS) -->
+            <section class="checkout-card" id="step-qr-card" hidden aria-labelledby="heading-qr">
+              <div class="saved-address-banner">
+                <div>
+                  <span class="banner-tag">Ambil di Ruxzy Cafe</span>
+                  <strong class="banner-name" id="banner-customer">-</strong>
+                  <p class="banner-addr" id="banner-pickup-info">-</p>
+                </div>
+                <button type="button" class="edit-mini-btn" id="edit-pickup-btn">ubah data</button>
+              </div>
+
+              <div class="card-step-header">
+                <span class="step-badge">02</span>
+                <div>
+                  <h2 class="card-step-title" id="heading-qr">Scan QR untuk Bayar</h2>
+                  <p class="card-step-sub">scan QRIS di bawah ini, lalu tunjukkan struk pesanan saat mengambil di konter kasir.</p>
+                </div>
+              </div>
+
+              <div class="qr-payment-stage">
+                <div class="qr-stage-top">
+                  <span class="qris-badge">QRIS • NMID ID10269988120</span>
+                  <span class="qr-timer-pill" id="qr-timer">Berlaku 15:00</span>
+                </div>
+
+                <h3 class="qr-merchant-title">RUXZY CAFE — AMBIL DI TEMPAT</h3>
+
+                <div class="qr-frame-box" aria-label="Kode QR Pembayaran Ruxzy Cafe">
+                  <svg viewBox="0 0 140 140" width="210" height="210" fill="#171310" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="140" height="140" fill="#ffffff" />
+                    <!-- Finder patterns -->
+                    <path d="M10 10h34v34H10V10zm6 6v22h22V16H16zm6 6h10v10H22V22z" />
+                    <path d="M96 10h34v34H96V10zm6 6v22h22V16h-22zm6 6h10v10h-10V22z" />
+                    <path d="M10 96h34v34H10V96zm6 6v22h22v-22H16zm6 6h10v10H22v-10z" />
+                    <!-- Data modules -->
+                    <rect x="52" y="10" width="6" height="6" />
+                    <rect x="64" y="10" width="12" height="6" />
+                    <rect x="82" y="10" width="6" height="12" />
+                    <rect x="52" y="22" width="18" height="6" />
+                    <rect x="76" y="28" width="12" height="6" />
+                    <rect x="52" y="34" width="6" height="12" />
+                    <rect x="64" y="34" width="6" height="6" />
+                    <rect x="10" y="52" width="12" height="6" />
+                    <rect x="28" y="52" width="12" height="6" />
+                    <rect x="16" y="64" width="6" height="18" />
+                    <rect x="28" y="64" width="12" height="12" />
+                    <rect x="10" y="82" width="18" height="6" />
+                    <rect x="34" y="82" width="10" height="6" />
+                    <!-- Center Ruxzy emblem -->
+                    <rect x="54" y="54" width="32" height="32" rx="7" fill="#171310" />
+                    <text x="70" y="75" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="700">RX</text>
+                    <!-- Right & bottom modules -->
+                    <rect x="96" y="52" width="12" height="6" />
+                    <rect x="114" y="52" width="16" height="6" />
+                    <rect x="96" y="64" width="6" height="18" />
+                    <rect x="108" y="64" width="12" height="12" />
+                    <rect x="124" y="64" width="6" height="18" />
+                    <rect x="108" y="82" width="12" height="6" />
+                    <rect x="52" y="96" width="6" height="18" />
+                    <rect x="64" y="96" width="18" height="6" />
+                    <rect x="88" y="96" width="12" height="12" />
+                    <rect x="106" y="96" width="6" height="18" />
+                    <rect x="118" y="96" width="12" height="6" />
+                    <rect x="64" y="108" width="12" height="12" />
+                    <rect x="82" y="114" width="18" height="6" />
+                    <rect x="118" y="108" width="12" height="12" />
+                    <rect x="52" y="122" width="24" height="8" />
+                    <rect x="88" y="124" width="18" height="6" />
+                    <rect x="114" y="124" width="16" height="6" />
+                  </svg>
+                </div>
+
+                <div class="qr-amount-box">
+                  <span>Total Pembayaran</span>
+                  <strong id="qris-total-display">Rp 0</strong>
+                </div>
+
+                <p class="qr-supported-apps">
+                  Mendukung semua aplikasi QRIS: <strong>GoPay • DANA • OVO • ShopeePay • BCA • BNI • BRI • Mandiri</strong>
+                </p>
+              </div>
+
+              <div class="step-footer-row">
+                <button type="button" class="secondary-pill-btn" id="back-to-pickup-btn">← kembali</button>
+                <button type="button" class="checkout-cta-btn" id="confirm-qr-btn">
+                  <span>sudah scan &amp; bayar</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="empty-state-box" id="checkout-empty-state" hidden>
+          <p class="empty-title">Keranjang Masih Kosong</p>
+          <p class="empty-desc">pilih minuman atau makanan terlebih dahulu sebelum scan QR pembayaran.</p>
+          <a href="menu.html" class="empty-cta-link">lihat Semua Menu</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/LocalStorage/checkout.js"></script>
+</body>
+</html>

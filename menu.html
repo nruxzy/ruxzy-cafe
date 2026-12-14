@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruxzy Cafe — Semua Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jaini&family=Jersey+25&family=Playfair:wght@300;400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/effects-masks.css" />
+  <link rel="stylesheet" href="css/doc/menu.css" />
+</head>
+<body>
+  <div class="app-shell is-subpage">
+    <div class="bg-cafe-shades" aria-hidden="true">
+      <div class="bg-shade-topleft"></div>
+      <div class="bg-drip-topright"></div>
+      <div class="bg-shade-bottom"></div>
+    </div>
+
+    <header class="navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda Ruxzy Cafe">
+        <svg class="brand-swoosh" viewBox="0 0 180 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M174 126C115 130 108 131 108 131L48 85L114 6C117 2 113 1 108 4C48 36 6 70 6 116C6 168 58 199 175 198" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-main">Ruxzy</span>
+          <span class="brand-sub">Cafe</span>
+        </div>
+      </a>
+
+      <nav class="nav-center" aria-label="Menu Utama">
+        <a href="index.html" class="nav-link">Rekomendasi</a>
+        <a href="menu.html" class="nav-link active">Semua Menu</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-pill-mini" aria-label="Buka Keranjang">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="20" r="1.5" fill="currentColor" />
+            <circle cx="18" cy="20" r="1.5" fill="currentColor" />
+            <path d="M2 3h3l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 .97-.76L21 6H6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="view-menu">
+      <div class="page-container">
+        <div class="page-top-bar">
+          <div class="page-heading-group">
+            <h1 class="page-title">Semua Menu</h1>
+            <span class="page-tag">13 Minuman &amp; 5 Makanan</span>
+          </div>
+          <a href="index.html" class="back-showcase-btn">← kembali ke Rekomendasi</a>
+        </div>
+
+        <div class="menu-filter-bar" id="menu-filter-bar" role="tablist" aria-label="Filter Menu">
+          <button type="button" class="filter-pill active" data-filter="Semua">Semua (18)</button>
+          <button type="button" class="filter-pill" data-filter="Minuman">Semua Minuman (13)</button>
+          <button type="button" class="filter-pill" data-filter="Makanan">Makanan &amp; Pastry (5)</button>
+          <button type="button" class="filter-pill" data-filter="Kopi">Kopi</button>
+          <button type="button" class="filter-pill" data-filter="Matcha">Matcha</button>
+          <button type="button" class="filter-pill" data-filter="Krimi">Krimi</button>
+          <button type="button" class="filter-pill" data-filter="Teh">Teh</button>
+          <button type="button" class="filter-pill" data-filter="Cokelat">Cokelat</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Kartu menu dirender oleh js/LocalStorage/menu.js -->
+        </div>
+      </div>
+    </main>
+
+    <!-- MODAL DETAIL CEPAT SEMUA MENU -->
+    <div class="menu-modal-backdrop" id="menu-modal-backdrop" hidden>
+      <div class="menu-modal-card" id="menu-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Tutup detail">✕</button>
+        <div class="modal-visual" id="modal-visual"></div>
+        <div class="modal-body">
+          <div class="modal-head">
+            <div>
+              <h2 class="modal-title" id="modal-title">Nama Menu</h2>
+              <span class="modal-cat" id="modal-cat">Kategori</span>
+            </div>
+            <span class="modal-price" id="modal-price">Rp 34.000</span>
+          </div>
+          <p class="modal-desc" id="modal-desc"></p>
+          <div class="modal-option-block">
+            <span class="modal-opt-label" id="modal-size-label">Ukuran Gelas</span>
+            <div class="modal-pills" id="modal-size-pills"></div>
+          </div>
+          <div class="modal-option-block">
+            <span class="modal-opt-label" id="modal-note-label">Tingkat Manis</span>
+            <div class="modal-pills" id="modal-note-pills"></div>
+          </div>
+          <div class="modal-meta-row">
+            <span id="modal-ingredients"></span>
+            <span id="modal-prep"></span>
+          </div>
+          <button type="button" class="modal-add-btn" id="modal-add-btn">
+            <span>tambah ke keranjang</span>
+            <svg width="20" height="18" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M1.5 2h4.2l3.1 13.2h12.8l2.6-9.4H7.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="10.5" cy="19.5" r="1.8" fill="currentColor" stroke="none" />
+              <circle cx="20" cy="19.5" r="1.8" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/LocalStorage/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruxzy Cafe — Keranjang Pesanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jaini&family=Jersey+25&family=Playfair:wght@300;400&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/effects-masks.css" />
+  <link rel="stylesheet" href="css/doc/cart.css" />
+</head>
+<body>
+  <div class="app-shell is-subpage">
+    <div class="bg-cafe-shades" aria-hidden="true">
+      <div class="bg-shade-topleft"></div>
+      <div class="bg-drip-topright"></div>
+      <div class="bg-shade-bottom"></div>
+    </div>
+
+    <header class="navbar">
+      <a href="index.html" class="brand-logo" aria-label="Beranda Ruxzy Cafe">
+        <svg class="brand-swoosh" viewBox="0 0 180 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M174 126C115 130 108 131 108 131L48 85L114 6C117 2 113 1 108 4C48 36 6 70 6 116C6 168 58 199 175 198" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-main">Ruxzy</span>
+          <span class="brand-sub">Cafe</span>
+        </div>
+      </a>
+
+      <nav class="nav-center" aria-label="Menu Utama">
+        <a href="index.html" class="nav-link">Rekomendasi</a>
+        <a href="menu.html" class="nav-link">Semua Menu</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-pill-mini active" aria-label="Halaman Keranjang">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="20" r="1.5" fill="currentColor" />
+            <circle cx="18" cy="20" r="1.5" fill="currentColor" />
+            <path d="M2 3h3l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 .97-.76L21 6H6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="view-cart">
+      <div class="page-container">
+        <div class="page-top-bar">
+          <div class="page-heading-group">
+            <h1 class="page-title">Keranjang Kamu</h1>
+            <span class="page-tag">Cafe</span>
+          </div>
+          <a href="menu.html" class="back-showcase-btn">← kembali ke Semua Menu</a>
+        </div>
+
+        <div class="cart-grid" id="cart-grid">
+          <div class="cart-items-list" id="cart-items-list"></div>
+
+          <aside class="cart-summary-card">
+            <h2 class="summary-title">Ringkasan Pesanan</h2>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Subtotal (<span id="summary-qty">0</span> item)</span>
+                <span class="summary-val" id="summary-subtotal">Rp 0</span>
+              </div>
+              <div class="summary-row">
+                <span>Layanan</span>
+                <span class="summary-val">Ambil di Tempat</span>
+              </div>
+              <div class="summary-row">
+                <span>Estimasi Siap</span>
+                <span class="summary-val">5–10 Menit</span>
+              </div>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-total-row">
+              <span>Total</span>
+              <span class="summary-total-price" id="summary-total">Rp 0</span>
+            </div>
+            <button type="button" class="checkout-cta-btn" id="checkout-btn">
+              <span>bayar dengan scan QR</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </aside>
+        </div>
+
+        <div class="empty-state-box" id="cart-empty-state" hidden>
+          <p class="empty-title">Keranjang Masih Kosong</p>
+          <p class="empty-desc">jelajahi minuman racikan barista dan pastry hangat kami.</p>
+          <a href="menu.html" class="empty-cta-link">lihat Semua Menu</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/LocalStorage/cart.js"></script>
+</body>
+</html>

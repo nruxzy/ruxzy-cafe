@@ -1,0 +1,527 @@
+/* ================= RUXZY CAFE OPENING ANIMATION (SILKY 60FPS GPU-ONLY) ================= */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #faf4ec;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.intro-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Subtle architectural hairline grid (Phase 1) */
+.intro-grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(176, 122, 55, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(176, 122, 55, 0.12) 1px, transparent 1px);
+  background-size: 33.333vw 33.333vh;
+  opacity: 1;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay.phase-flood .intro-grid-lines,
+.intro-overlay.phase-ring .intro-grid-lines,
+.intro-overlay.phase-reveal .intro-grid-lines {
+  opacity: 0;
+}
+
+/* ================= PHASE 1 & 2A: CENTERED TEXT + SMOOTH GPU LIQUID BAR ================= */
+.intro-bar-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  z-index: 10;
+  width: min(360px, 80vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-bar-label {
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #5c3d1a;
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  animation: introLabelIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes introLabelIn {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.intro-bar-track {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  display: flex;
+  align-items: flex-start;
+  overflow: visible;
+}
+
+/* Thin subtle base line */
+.intro-bar-track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(176, 122, 55, 0.2);
+  transition: opacity 0.35s ease;
+}
+
+/* GPU-only scaleX -> scaleY expansion (ZERO height reflow!) */
+.intro-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  border-radius: 10px;
+  background: linear-gradient(95deg, #a66c27 0%, #c8914d 52%, #b07a37 100%);
+  transform-origin: left top;
+  transform: scale3d(0, 0.066, 1);
+  overflow: hidden;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-bar-wave {
+  position: absolute;
+  top: -10px;
+  left: -10%;
+  width: 120%;
+  height: 28px;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.4s ease;
+  animation: introWaveDrift 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes introWaveDrift {
+  from {
+    transform: translate3d(-4%, 0, 0);
+  }
+  to {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+.intro-overlay.phase-init .intro-bar-fill {
+  transform: scale3d(1, 0.066, 1);
+}
+
+.intro-overlay.phase-expand .intro-bar-track::before {
+  opacity: 0;
+}
+
+.intro-overlay.phase-expand .intro-bar-fill {
+  transform: scale3d(1, 1, 1);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-overlay.phase-expand .intro-bar-wave {
+  opacity: 1;
+}
+
+.intro-overlay.phase-expand .intro-bar-label {
+  opacity: 0.7;
+  transform: translate3d(0, -4px, 0);
+}
+
+.intro-overlay.phase-flood .intro-bar-stage,
+.intro-overlay.phase-ring .intro-bar-stage,
+.intro-overlay.phase-reveal .intro-bar-stage {
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale(1.04);
+  pointer-events: none;
+}
+
+/* ================= PHASE 2B & 2C: SILKY DIAGONAL CARAMEL RIBBONS -> FLOOD ================= */
+.intro-ribbons {
+  position: absolute;
+  inset: -45%;
+  z-index: 15;
+  pointer-events: none;
+  transform: rotate(-22deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.intro-ribbon {
+  position: absolute;
+  width: 170%;
+  height: 26vh;
+  background: linear-gradient(115deg, #9a6322 0%, #b8803b 48%, #d29c5a 100%);
+  transform: translate3d(-115%, -14vh, 0) scaleY(0.5);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.intro-ribbon.ribbon-secondary {
+  height: 22vh;
+  background: linear-gradient(115deg, #ca9553 0%, #b07a37 58%, #8f5c20 100%);
+  transform: translate3d(115%, 18vh, 0) scaleY(0.5);
+}
+
+.intro-overlay.phase-sweep .intro-ribbon {
+  opacity: 1;
+  transform: translate3d(0%, -14vh, 0) scaleY(1);
+}
+
+.intro-overlay.phase-sweep .intro-ribbon.ribbon-secondary {
+  opacity: 1;
+  transform: translate3d(0%, 18vh, 0) scaleY(1);
+}
+
+.intro-overlay.phase-flood .intro-ribbon,
+.intro-overlay.phase-ring .intro-ribbon,
+.intro-overlay.phase-reveal .intro-ribbon {
+  opacity: 1;
+  transform: translate3d(0%, -8vh, 0) scaleY(5.6);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay.phase-flood .intro-ribbon.ribbon-secondary,
+.intro-overlay.phase-ring .intro-ribbon.ribbon-secondary,
+.intro-overlay.phase-reveal .intro-ribbon.ribbon-secondary {
+  opacity: 1;
+  transform: translate3d(0%, 10vh, 0) scaleY(5.6);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-caramel-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  background: radial-gradient(circle at 28% 24%, #d39f5e 0%, #b07a37 48%, #8f5d22 100%);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay.phase-flood .intro-caramel-backdrop,
+.intro-overlay.phase-ring .intro-caramel-backdrop,
+.intro-overlay.phase-reveal .intro-caramel-backdrop {
+  opacity: 1;
+}
+
+/* ================= PHASE 3: PIXEL-CENTERED RING + GPU GLIDE TEXT REVEAL ================= */
+.intro-ring-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate3d(-50%, -50%, 0) scale(0.9);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay.phase-ring .intro-ring-stage,
+.intro-overlay.phase-reveal .intro-ring-stage {
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+}
+
+.intro-ring-box {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Starts dead-center using JS-measured exact pixel offset, glides smoothly to 0! */
+  transform: translate3d(var(--ring-center-offset, 0px), 0, 0);
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-overlay.phase-ring-text .intro-ring-box {
+  transform: translate3d(0, 0, 0);
+}
+
+.intro-ring-svg {
+  width: 108px;
+  height: 108px;
+  transform: rotate(-90deg);
+}
+
+.intro-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 3;
+}
+
+.intro-ring-progress {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 314.16;
+  stroke-dashoffset: 314.16;
+  /* NO CSS transition here — driven directly at 60/120fps by requestAnimationFrame! */
+}
+
+.intro-ring-pct {
+  position: absolute;
+  font-family: var(--font-ui);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Text stays in natural centered layout; revealed purely via GPU clip-path + translate3d! */
+.intro-ring-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  white-space: nowrap;
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transform: translate3d(-26px, 0, 0);
+  will-change: transform, opacity, clip-path;
+  transition:
+    clip-path 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.06s,
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
+}
+
+.intro-overlay.phase-ring-text .intro-ring-copy {
+  opacity: 1;
+  clip-path: inset(0 0% 0 0);
+  transform: translate3d(0, 0, 0);
+}
+
+.intro-ring-sub {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  margin-bottom: 4px;
+}
+
+.intro-ring-title {
+  font-family: var(--font-jersey);
+  font-size: clamp(1.9rem, 3.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: 0.015em;
+}
+
+/* ================= PHASE 4: FLUID SINGLE-CURVE TILTED PILL WIPE ================= */
+.intro-pill-wipe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 40;
+  width: 240px;
+  height: 360px;
+  margin-left: -120px;
+  margin-top: -180px;
+  border-radius: 999px;
+  background: #1a110a;
+  transform: rotate(-36deg) scale3d(0, 0, 1);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.intro-pill-wipe.pill-white {
+  z-index: 45;
+  background: #ffffff;
+}
+
+.intro-overlay.phase-reveal .intro-pill-wipe.pill-dark {
+  animation: pillExpandFluid 1.18s cubic-bezier(0.65, 0, 0.25, 1) forwards;
+}
+
+.intro-overlay.phase-reveal .intro-pill-wipe.pill-white {
+  animation: pillExpandWhite 1.05s cubic-bezier(0.65, 0, 0.25, 1) 0.24s forwards;
+}
+
+@keyframes pillExpandFluid {
+  0% {
+    opacity: 0;
+    transform: rotate(-36deg) scale3d(0.05, 0.05, 1);
+  }
+  12% {
+    opacity: 1;
+  }
+  34% {
+    opacity: 1;
+    transform: rotate(-36deg) scale3d(1.02, 1.02, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-36deg) scale3d(16, 16, 1);
+  }
+}
+
+@keyframes pillExpandWhite {
+  0% {
+    opacity: 0;
+    transform: rotate(-36deg) scale3d(0.05, 0.05, 1);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-36deg) scale3d(16, 16, 1);
+  }
+}
+
+/* ================= SKIP BUTTON ================= */
+.intro-skip-btn {
+  position: absolute;
+  right: 26px;
+  bottom: 24px;
+  z-index: 60;
+  border: 1.5px solid rgba(176, 122, 55, 0.32);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #3d2812;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.intro-overlay.phase-flood .intro-skip-btn,
+.intro-overlay.phase-ring .intro-skip-btn {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.intro-skip-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  color: #171310;
+}
+
+/* ================= SYNCHRONIZED HOMEPAGE STAGGERED ENTRANCE ================= */
+.app-shell.intro-waiting .navbar {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0);
+}
+
+.app-shell.intro-waiting .side-keywords {
+  opacity: 0;
+  transform: translate3d(-34px, -52%, 0);
+}
+
+.app-shell.intro-waiting .carousel-track {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.94);
+}
+
+.app-shell.intro-waiting .bottom-bar {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.app-shell.intro-waiting .bg-cafe-shades {
+  opacity: 0;
+}
+
+.app-shell.intro-entering .bg-cafe-shades {
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+}
+
+.app-shell.intro-entering .navbar {
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.06s;
+}
+
+.app-shell.intro-entering .carousel-track {
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.12s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+}
+
+.app-shell.intro-entering .side-keywords {
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.app-shell.intro-entering .bottom-bar {
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.24s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.24s;
+}
+
+@media (max-width: 640px) {
+  .intro-ring-stage {
+    gap: 16px;
+  }
+
+  .intro-ring-box,
+  .intro-ring-svg {
+    width: 84px;
+    height: 84px;
+  }
+
+  .intro-ring-pct {
+    font-size: 1.12rem;
+  }
+
+  .intro-ring-sub {
+    font-size: 0.72rem;
+  }
+
+  .intro-ring-title {
+    font-size: 1.48rem;
+  }
+
+  .intro-pill-wipe {
+    width: 170px;
+    height: 260px;
+    margin-left: -85px;
+    margin-top: -130px;
+  }
+}
